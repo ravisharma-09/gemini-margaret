@@ -113,6 +113,8 @@ header { display: grid; grid-template-columns: 1fr auto; align-items: center; co
 header p { grid-column: 1 / -1; }
 #end { padding: 0.55rem 1.1rem; border-radius: 1.5rem; background: var(--ink-soft); color: #fff; font-size: 1rem; }
 #end:hover:enabled { background: #5d3775; }
+#break { justify-self: start; padding: 0.5rem 0; background: none; color: #fff; font-size: 1rem; text-decoration: underline; text-underline-offset: 0.2em; }
+#break:hover { color: var(--mustard); }
 header p { margin: 0; font-size: 0.95rem; line-height: 1.45; color: #e3cdee; }
 
 #transcript { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; scrollbar-color: #8a63a3 transparent; }

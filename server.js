@@ -156,7 +156,11 @@ app.post("/speech", async (req, res) => {
 });
 
 const port = process.env.PORT || 3000;
-app.listen(port, () => {
+app.listen(port, (error) => {
+  if (error) {
+    console.error(error.code === "EADDRINUSE" ? `Port ${port} is already in use. The app may be running in another terminal.` : error.message);
+    process.exit(1);
+  }
   console.log(`Open http://localhost:${port}`);
   if (!process.env.GROQ_API_KEY) console.warn("GROQ_API_KEY is empty. Add it to .env");
 });

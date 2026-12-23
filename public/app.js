@@ -35,6 +35,18 @@ function showMood() {
   document.body.style.setProperty("--bloom", trust / 10);
 }
 
+async function post(path, body) {
+  let response;
+  try {
+    response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch {
+    throw new Error("The app cannot be reached. Check that it is still running, then try again.");
+  }
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+
 function addLine(who, text) {
   const line = document.createElement("p");
   const name = document.createElement("b");
@@ -165,8 +177,9 @@ if (recognition) {
   statusLine.textContent = "Voice input needs Chrome. You can type instead.";
 }
 
-// The student may be in real distress. Stop the roleplay, and do not let Margaret speak again.
+// The student is in distress, or asked for a break. Stop the roleplay, and do not let Margaret speak again.
 function pauseRoleplay() {
+  recognition?.abort();
   stopVoice();
   history = [];
   transcript.replaceChildren();
@@ -185,6 +198,8 @@ document.getElementById("begin").addEventListener("click", () => {
   scrollTo(0, 0);
 });
 
+// This works even when the AI does not.
+document.getElementById("break").addEventListener("click", pauseRoleplay);
 document.getElementById("restart").addEventListener("click", () => location.reload());
 document.getElementById("again").addEventListener("click", () => location.reload());
 
@@ -220,13 +235,8 @@ endButton.addEventListener("click", async () => {
   recognition?.abort();
   stopVoice();
   try {
-    const response = await fetch("/feedback", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ history, reason }),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error);
+    const data = await post("/feedback", { history, reason });
+    if (state !== "ending") return; // the student asked for a break
     data.points.forEach(showPoint);
     if (data.points.length < 3) {
       addText(document.getElementById("points"), "p", "", "Some feedback was left out, because its quote did not match your words.");
@@ -237,6 +247,7 @@ endButton.addEventListener("click", async () => {
     document.getElementById("feedback").hidden = false;
     document.getElementById("feedback-title").focus();
   } catch (error) {
+    if (state !== "ending") return;
     setState("idle", error.message || "Something went wrong. Please try again.");
   }
 });
@@ -261,13 +272,8 @@ form.addEventListener("submit", async (event) => {
   input.value = "";
 
   try {
-    const response = await fetch("/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ history: newHistory, trust, reason }),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error);
+    const data = await post("/chat", { history: newHistory, trust, reason });
+    if (state !== "thinking") return; // the student asked for a break
     if (data.distress) return pauseRoleplay();
 
     history = [...newHistory, { who: "margaret", text: data.reply }];
@@ -275,9 +281,11 @@ form.addEventListener("submit", async (event) => {
     endButton.hidden = false;
     showMood();
     const hasVoice = await loadVoice(data.reply);
+    if (state !== "thinking") return;
     addLine("margaret", data.reply);
     speak(data.reply, hasVoice);
   } catch (error) {
+    if (state !== "thinking") return;
     // Put the message back in the box, so the student can send it again.
     line.remove();
     input.value = text;

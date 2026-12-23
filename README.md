@@ -6,9 +6,15 @@ The student talks with Margaret, a fictional 82-year-old resident with mild memo
 
 This is a simulation. Margaret is not a real person. Do not enter real student or resident data.
 
-## Status
+## What it does
 
-In progress. You read Margaret's care plan, then speak or type to her. She answers out loud, and she remembers the conversation. She warms up or pulls away depending on how you speak. Each session she has a different private reason for saying no, and gentle questions bring it out. If you seem truly distressed, the roleplay stops and you are sent to a trainer. When you press End session, you get short feedback on communication, consent and dignity, using your own words. Code checks that you really said each quote before it is shown.
+1. You read Margaret's care plan.
+2. You speak or type to her. She answers out loud and remembers the conversation.
+3. She warms up or pulls away depending on how you speak. Each session she has a different private reason for saying no, and gentle questions bring it out.
+4. If you seem truly distressed, or press "I need a break", the roleplay stops and you are sent to a trainer.
+5. You press End session and get short feedback on communication, consent and dignity, using your own words. Code checks that you really said each quote before it is shown.
+
+The design choices, limitations and cost are in [NOTE.md](NOTE.md).
 
 ## How to run it
 
@@ -32,3 +38,12 @@ Result on 23 December 2026: 15 of 15 right, including 5 of 5 lines in learner En
 - Voice out: `canopylabs/orpheus-v1-english` through the Groq API, with the browser's own voice as a backup. Accept the model's terms once in the Groq console before you use it
 - Server: Node.js and Express
 - AI model: `openai/gpt-oss-120b`, an open-source model, through the Groq API
+
+## Files
+
+- `server.js`: receives messages, calls the AI and checks its answers
+- `prompts.js`: Margaret's character, and the instructions for the AI
+- `rules.js`: the trust score, distress phrases and quote check
+- `voice.js`: shortens long silences in Margaret's voice
+- `tone-test.js`: the 15 line tone test
+- `public/`: the page
