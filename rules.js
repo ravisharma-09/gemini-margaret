@@ -25,3 +25,14 @@ export function hasDistressPhrase(text) {
   const plain = text.toLowerCase().replace(/['’]/g, ""); // "can't" and "cant" become the same
   return DISTRESS_PHRASES.some((phrase) => phrase.test(plain));
 }
+
+// Keeps only letters and numbers, so small copying differences in dots, commas or capitals do not matter.
+function onlyWords(text) {
+  return text.toLowerCase().replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+// The model can make up a quote. Feedback is shown only if the student really said it.
+export function isRealQuote(quote, history) {
+  const words = onlyWords(quote);
+  return words !== "" && history.some((turn) => turn.who === "student" && ` ${onlyWords(turn.text)} `.includes(` ${words} `));
+}

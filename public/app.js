@@ -7,6 +7,7 @@ const micButton = document.getElementById("mic");
 const micLabel = document.getElementById("mic-label");
 const micRing = micButton.querySelector(".ring");
 const caption = document.getElementById("caption");
+const endButton = document.getElementById("end");
 
 // The whole conversation. This list is Margaret's memory.
 let history = [];
@@ -16,7 +17,7 @@ let trust = 4;
 const REASONS = ["cold", "embarrassed", "washed"];
 const reason = REASONS[Math.floor(Math.random() * REASONS.length)];
 
-// The page is always in one state: idle, listening, thinking, speaking or paused. style.css draws each one.
+// The page is always in one state: idle, listening, thinking, speaking, ending, feedback or paused. style.css draws each one.
 let state = "idle";
 
 function setState(newState, message = "") {
@@ -24,7 +25,8 @@ function setState(newState, message = "") {
   document.body.dataset.state = state;
   statusLine.textContent = message;
   micLabel.textContent = state === "listening" ? "Stop" : "Speak";
-  sendButton.disabled = micButton.disabled = input.readOnly = state === "thinking";
+  const busy = state === "thinking" || state === "ending";
+  sendButton.disabled = micButton.disabled = endButton.disabled = input.readOnly = busy;
 }
 
 // Margaret's face and roses show how she feels, using the same levels as describeTrust in prompts.js.
@@ -175,6 +177,60 @@ function pauseRoleplay() {
 }
 
 document.getElementById("restart").addEventListener("click", () => location.reload());
+document.getElementById("again").addEventListener("click", () => location.reload());
+
+const AREAS = {
+  communication: { title: "Communication", about: "reassuring her and validating how she feels" },
+  consent: { title: "Consent", about: "respecting her needs, rights and preferences" },
+  dignity: { title: "Dignity", about: "speaking in a way that upholds her dignity" },
+};
+
+function addText(parent, tag, className, text) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  parent.append(element);
+}
+
+function showPoint(point) {
+  const { title, about } = AREAS[point.area];
+  const article = document.createElement("article");
+  addText(article, "h3", "", title);
+  addText(article, "p", point.wentWell ? "result good" : "result work", point.wentWell ? "This went well" : "Work on this");
+  addText(article, "p", "said", "You said:");
+  addText(article, "blockquote", "", point.quote);
+  addText(article, "p", "", point.comment);
+  addText(article, "p", "said", point.wentWell ? "You could also say:" : "Next time, try:");
+  addText(article, "p", "try", point.tryInstead);
+  addText(article, "p", "criterion", `Course unit CHCAGE011, ${point.criterion}: ${about}.`);
+  document.getElementById("points").append(article);
+}
+
+endButton.addEventListener("click", async () => {
+  setState("ending", "Writing your feedback.");
+  recognition?.abort();
+  stopVoice();
+  try {
+    const response = await fetch("/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ history, reason }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    data.points.forEach(showPoint);
+    if (data.points.length < 3) {
+      addText(document.getElementById("points"), "p", "", "Some feedback was left out, because its quote did not match your words.");
+    }
+    document.getElementById("why").textContent = data.why;
+    setState("feedback");
+    document.querySelector(".talk").hidden = true;
+    document.getElementById("feedback").hidden = false;
+    document.getElementById("feedback-title").focus();
+  } catch (error) {
+    setState("idle", error.message || "Something went wrong. Please try again.");
+  }
+});
 
 // Enter sends. Shift + Enter makes a new line.
 input.addEventListener("keydown", (event) => {
@@ -207,6 +263,7 @@ form.addEventListener("submit", async (event) => {
 
     history = [...newHistory, { who: "margaret", text: data.reply }];
     trust = data.trust;
+    endButton.hidden = false;
     showMood();
     const hasVoice = await loadVoice(data.reply);
     addLine("margaret", data.reply);

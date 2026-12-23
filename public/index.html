@@ -28,7 +28,7 @@
         <rect x="4" y="314" width="292" height="22" rx="6" fill="#fff"/>
       </svg>
 
-      <svg class="margaret" viewBox="0 0 1000 760" role="img" aria-label="Margaret, an older woman with silver curls, sits in a green armchair with a blue blanket and a cup of tea">
+      <svg class="margaret" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Margaret, an older woman with silver curls, sits in a green armchair with a blue blanket and a cup of tea">
         <!-- books beside the chair -->
         <g>
           <rect x="22" y="672" width="150" height="30" rx="5" fill="#d81e4a"/><rect x="38" y="642" width="126" height="30" rx="5" fill="#f5b21b"/><rect x="28" y="614" width="136" height="28" rx="5" fill="#2646d4"/>
@@ -116,6 +116,7 @@
     <section class="talk" aria-label="Your conversation">
       <header>
         <h1>Talk with Margaret</h1>
+        <button id="end" type="button" hidden>End session</button>
         <p>This is a simulation. Do not enter real student or resident data. If you use the microphone, Chrome may send your voice to Google to turn it into text.</p>
       </header>
       <div id="transcript" role="log" aria-label="Conversation" tabindex="0"></div>
@@ -132,6 +133,19 @@
           <button id="send">Send</button>
         </div>
       </form>
+    </section>
+
+    <section id="feedback" hidden>
+      <h2 id="feedback-title" tabindex="-1">Your feedback</h2>
+      <p>This is about how you spoke with Margaret, not whether she had a shower. Your accent and grammar are not marked.</p>
+      <div id="points"></div>
+      <div class="why">
+        <h3>Why Margaret said no today</h3>
+        <p id="why"></p>
+        <p class="criterion">A refusal often has a cause. Looking for it is part of the course: CHCAGE011, 4.2, noticing unmet needs.</p>
+      </div>
+      <p>AI wrote this feedback, and it can be wrong. Talk about it with your trainer.</p>
+      <button id="again" type="button">Start a new practice</button>
     </section>
   </main>
 

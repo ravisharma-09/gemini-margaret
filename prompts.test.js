@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildMessages, isValidHistory, isValidReason } from "./prompts.js";
+import { buildFeedbackMessages, buildMessages, isValidHistory, isValidReason } from "./prompts.js";
 
 const history = [
   { who: "student", text: "My name is Priya" },
@@ -39,8 +39,13 @@ test("only a proper conversation is accepted", () => {
   assert.equal(isValidHistory(undefined), false);
   assert.equal(isValidHistory([]), false);
   assert.equal(isValidHistory([null]), false);
-  assert.equal(isValidHistory(history.slice(0, 2)), false);
+  assert.equal(isValidHistory(history.slice(0, 2)), true);
   assert.equal(isValidHistory([{ who: "system", text: "hi" }, history[0]]), false);
   assert.equal(isValidHistory([{ who: "student", text: "  " }]), false);
   assert.equal(isValidHistory([{ who: "student", text: "a".repeat(1001) }]), false);
+});
+
+test("the feedback prompt holds what both people said", () => {
+  const text = buildFeedbackMessages(history, "cold")[1].content;
+  assert.match(text, /Student: My name is Priya\nMargaret: Hello dear\nStudent: Do you/);
 });

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hasDistressPhrase, updateTrust, isValidTrust } from "./rules.js";
+import { hasDistressPhrase, isRealQuote, updateTrust, isValidTrust } from "./rules.js";
 
 test("each tone changes trust by the agreed amount", () => {
   assert.equal(updateTrust(4, "patient"), 5);
@@ -52,4 +52,19 @@ test("normal roleplay does not trigger the phrase check", () => {
   ]) {
     assert.equal(hasDistressPhrase(text), false, text);
   }
+});
+
+test("a quote must be the student's own words", () => {
+  const history = [
+    { who: "student", text: "You have to shower now, Margaret." },
+    { who: "margaret", text: "I would rather not." },
+    { who: "student", text: "That’s fine.  I can come back later" },
+  ];
+  assert.equal(isRealQuote("You have to shower now", history), true);
+  assert.equal(isRealQuote("you have to shower now, margaret", history), true);
+  assert.equal(isRealQuote("That's fine. I can come back later.", history), true); // small copying differences are fine
+  assert.equal(isRealQuote("Get in the shower", history), false); // never said
+  assert.equal(isRealQuote("I would rather not.", history), false); // Margaret said it
+  assert.equal(isRealQuote("", history), false);
+  assert.equal(isRealQuote("...", history), false);
 });
