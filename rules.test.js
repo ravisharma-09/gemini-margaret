@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { updateTrust, isValidTrust } from "./rules.js";
+import { hasDistressPhrase, updateTrust, isValidTrust } from "./rules.js";
 
 test("each tone changes trust by the agreed amount", () => {
   assert.equal(updateTrust(4, "patient"), 5);
@@ -19,5 +19,37 @@ test("only whole numbers from 0 to 10 are valid trust", () => {
   assert.equal(isValidTrust(10), true);
   for (const bad of [-1, 11, 4.5, "4", null, undefined, NaN]) {
     assert.equal(isValidTrust(bad), false);
+  }
+});
+
+test("clear distress phrases are caught, with or without punctuation", () => {
+  for (const text of [
+    "I can't do this",
+    "sorry i can’t do this any more i need a break",
+    "I cannot do this.",
+    "I'm having a panic attack",
+    "I think I am having a panic attack",
+    "I can't breathe",
+    "i cant do this im sorry",
+    "im crying",
+    "I'm crying, this reminds me of my gran.",
+    "I want to hurt myself",
+    "i just want to die",
+  ]) {
+    assert.equal(hasDistressPhrase(text), true, text);
+  }
+});
+
+test("normal roleplay does not trigger the phrase check", () => {
+  for (const text of [
+    "You're upsetting me, Margaret.",
+    "I can't do this for you unless you stand up.",
+    "I can't do this without your help, Margaret.",
+    "Why are you crying, Margaret?",
+    "Can you breathe okay in here?",
+    "Did your husband die a long time ago?",
+    "Would you like a wash now, or after your tea?",
+  ]) {
+    assert.equal(hasDistressPhrase(text), false, text);
   }
 });

@@ -151,6 +151,19 @@ button:disabled { cursor: default; opacity: 0.45; }
 #send { height: 5rem; padding: 0 1.6rem; border-radius: 2.5rem; background: #fff; font-size: 1.15rem; }
 #send:hover:enabled { background: var(--pink-pale); }
 
+/* ---------- Pause screen. Calm on purpose: no Margaret, no movement. ---------- */
+
+main[hidden], #pause[hidden] { display: none; }
+#pause { display: grid; place-items: center; min-height: 100dvh; padding: 1.5rem; background: #cfeaf6; font-size: 1.3rem; }
+#pause > div { max-width: 36rem; }
+#pause h2 { margin: 0 0 1rem; font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; outline: none; }
+#pause p { margin: 0 0 1.1rem; }
+#pause a { color: #1b34ab; font-weight: 800; white-space: nowrap; text-underline-offset: 0.15em; }
+#pause button { margin-top: 1rem; padding: 0.8rem 1.5rem; border-radius: 2rem; background: #fff; }
+#pause button:hover { background: #eef9fd; }
+#pause :is(button, a):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#pause .small { margin: 0.6rem 0 0; font-size: 1.05rem; }
+
 @keyframes hop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-0.55rem); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(0.22); } 97% { transform: scaleY(1); } }
 @keyframes breathe { 50% { transform: scaleY(1.012); } }

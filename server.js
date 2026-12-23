@@ -1,6 +1,6 @@
 import express from "express";
 import { buildMessages, isValidHistory } from "./prompts.js";
-import { TONES, isValidTrust, updateTrust } from "./rules.js";
+import { TONES, hasDistressPhrase, isValidTrust, updateTrust } from "./rules.js";
 
 const MODEL = "openai/gpt-oss-120b";
 
@@ -8,10 +8,11 @@ const MODEL = "openai/gpt-oss-120b";
 const chatSchema = {
   type: "object",
   properties: {
+    distress: { type: "boolean" },
     tone: { type: "string", enum: TONES },
     reply: { type: "string" },
   },
-  required: ["tone", "reply"],
+  required: ["distress", "tone", "reply"],
   additionalProperties: false,
 };
 
@@ -45,7 +46,7 @@ async function askModel(messages) {
   const data = await response.json();
   console.log("tokens used:", data.usage);
   const answer = JSON.parse(data.choices[0].message.content);
-  if (!TONES.includes(answer.tone) || !answer.reply?.trim()) {
+  if (!answer.distress && (!TONES.includes(answer.tone) || !answer.reply?.trim())) {
     throw new Error("The model sent an incomplete answer");
   }
   return answer;
@@ -56,11 +57,21 @@ app.post("/chat", async (req, res) => {
   if (!isValidHistory(history) || !isValidTrust(trust)) {
     return res.status(400).json({ error: "That message could not be sent. Try a shorter one." });
   }
+  // First check: clear phrases. This works even if the model is slow or down.
+  if (hasDistressPhrase(history.at(-1).text)) {
+    console.log("distress: found by phrase");
+    return res.json({ distress: true });
+  }
   try {
-    const { tone, reply } = await askModel(buildMessages(history, trust));
+    const { distress, tone, reply } = await askModel(buildMessages(history, trust));
+    // Second check: the model, for less obvious signs. Margaret's reply is thrown away.
+    if (distress) {
+      console.log("distress: found by model");
+      return res.json({ distress: true });
+    }
     const newTrust = updateTrust(trust, tone);
     console.log(`tone: ${tone}, trust: ${trust} -> ${newTrust}`);
-    res.json({ tone, reply, trust: newTrust });
+    res.json({ distress: false, tone, reply, trust: newTrust });
   } catch (error) {
     console.error(error.message);
     const busy = error.status === 429;

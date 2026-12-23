@@ -12,7 +12,7 @@ const caption = document.getElementById("caption");
 let history = [];
 let trust = 4;
 
-// The page is always in one state: idle, listening, thinking or speaking. style.css draws each one.
+// The page is always in one state: idle, listening, thinking, speaking or paused. style.css draws each one.
 let state = "idle";
 
 function setState(newState, message = "") {
@@ -113,6 +113,19 @@ if (recognition) {
   statusLine.textContent = "Voice input needs Chrome. You can type instead.";
 }
 
+// The student may be in real distress. Stop the roleplay, and do not let Margaret speak again.
+function pauseRoleplay() {
+  speechSynthesis.cancel();
+  history = [];
+  transcript.replaceChildren();
+  setState("paused");
+  document.querySelector("main").hidden = true;
+  document.getElementById("pause").hidden = false;
+  document.getElementById("pause-title").focus();
+}
+
+document.getElementById("restart").addEventListener("click", () => location.reload());
+
 // Enter sends. Shift + Enter makes a new line.
 input.addEventListener("keydown", (event) => {
   if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
@@ -140,6 +153,7 @@ form.addEventListener("submit", async (event) => {
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
+    if (data.distress) return pauseRoleplay();
 
     history = [...newHistory, { who: "margaret", text: data.reply }];
     trust = data.trust;
