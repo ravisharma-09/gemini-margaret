@@ -155,31 +155,37 @@ button:disabled { cursor: default; opacity: 0.45; }
 #send { height: 5rem; padding: 0 1.6rem; border-radius: 2.5rem; background: #fff; font-size: 1.15rem; }
 #send:hover:enabled { background: var(--pink-pale); }
 
-/* ---------- Feedback. Margaret stays beside it, with the face she ended on. ---------- */
+/* ---------- Care plan and feedback. Margaret stays beside them. ---------- */
 
-.talk[hidden], #feedback[hidden], #end[hidden] { display: none; }
-[data-state="feedback"] main { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); }
-[data-state="feedback"] .bubble, [data-state="ending"] .bubble { visibility: hidden; }
-#feedback { overflow-y: auto; padding: clamp(1.25rem, 3vw, 3rem); background: #fff; }
-#feedback > * { max-width: 40rem; }
-#feedback h2 { margin: 0 0 0.5rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; outline: none; }
-#feedback p { margin: 0 0 0.6rem; }
-#feedback h3 { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
-#feedback article { display: grid; grid-template-columns: 1fr auto; align-items: center; margin: 2rem 0; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
-#feedback article > :not(h3, .result) { grid-column: 1 / -1; }
-#feedback .result { margin: 0; padding: 0.2rem 0.8rem; border-radius: 1rem; font-size: 1rem; font-weight: 800; }
-#feedback .good { background: #bfe8cd; }
-#feedback .work { background: #ffd98a; }
-#feedback .said { margin: 1rem 0 0.3rem; font-weight: 800; }
-#feedback blockquote { justify-self: start; margin: 0 0 0.8rem; padding: 0.6rem 1rem; border-radius: 1.1rem 1.1rem 0.25rem 1.1rem; background: var(--ink-soft); color: #fff; overflow-wrap: anywhere; }
-#feedback .try { justify-self: start; padding: 0.6rem 1rem; border-radius: 1.1rem 1.1rem 0.25rem 1.1rem; background: var(--pink); }
-#feedback .criterion { font-size: 0.95rem; color: #5b4668; }
-#feedback .why { margin: 2rem 0 1.5rem; padding: 1.25rem 1.4rem; border-radius: 1.25rem; background: #cfeaf6; }
-#feedback .why h3 { margin-bottom: 0.4rem; }
-#feedback .why .criterion { margin: 0; color: #3d3a5c; }
-#again { margin-top: 0.75rem; padding: 0.9rem 1.7rem; border-radius: 2rem; background: var(--mustard); font-size: 1.15rem; }
-#again:hover { background: #ffc94a; }
-#again:focus-visible { outline-color: var(--ink); }
+.talk[hidden], .sheet[hidden], #end[hidden] { display: none; }
+:is([data-state="start"], [data-state="feedback"]) main { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); }
+:is([data-state="start"], [data-state="feedback"], [data-state="ending"]) .bubble { visibility: hidden; }
+.sheet { overflow-y: auto; padding: clamp(1.25rem, 3vw, 3rem); background: #fff; }
+.sheet > * { max-width: 40rem; }
+#start > * { max-width: 50rem; } /* wider, so the button fits on a laptop screen */
+.sheet h2 { margin: 0 0 0.5rem; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; outline: none; }
+.sheet p { margin: 0 0 0.6rem; }
+.sheet h3 { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.sheet article { display: grid; grid-template-columns: 1fr auto; align-items: center; margin: 2rem 0; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+.sheet article > :not(h3, .result) { grid-column: 1 / -1; }
+.sheet .result { margin: 0; padding: 0.2rem 0.8rem; border-radius: 1rem; font-size: 1rem; font-weight: 800; }
+.sheet .good { background: #bfe8cd; }
+.sheet .work { background: #ffd98a; }
+.sheet .said { margin: 1rem 0 0.3rem; font-weight: 800; }
+.sheet blockquote { justify-self: start; margin: 0 0 0.8rem; padding: 0.6rem 1rem; border-radius: 1.1rem 1.1rem 0.25rem 1.1rem; background: var(--ink-soft); color: #fff; overflow-wrap: anywhere; }
+.sheet .try { justify-self: start; padding: 0.6rem 1rem; border-radius: 1.1rem 1.1rem 0.25rem 1.1rem; background: var(--pink); }
+.sheet .criterion { font-size: 0.95rem; color: #5b4668; }
+.sheet .why { margin: 2rem 0 1.5rem; padding: 1.25rem 1.4rem; border-radius: 1.25rem; background: #cfeaf6; }
+.sheet .why h3 { margin-bottom: 0.4rem; }
+.sheet .why .criterion { margin: 0; color: #3d3a5c; }
+.plan { margin: 1.25rem 0; padding: 1.1rem 1.4rem; border-radius: 1.25rem; background: var(--pink-pale); }
+.plan dl { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0.6rem 1.25rem; margin: 0.9rem 0; }
+.plan dt { font-weight: 800; }
+.plan dd { margin: 0; }
+.sheet .plan .criterion { margin: 0; }
+.sheet button { margin-top: 0.75rem; padding: 0.9rem 1.7rem; border-radius: 2rem; background: var(--mustard); font-size: 1.15rem; }
+.sheet button:hover { background: #ffc94a; }
+.sheet button:focus-visible { outline-color: var(--ink); }
 
 /* ---------- Pause screen. Calm on purpose: no Margaret, no movement. ---------- */
 
@@ -220,10 +226,12 @@ main[hidden], #pause[hidden] { display: none; }
 }
 
 @media (max-width: 60rem) {
-  [data-state="feedback"] main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 18rem auto; }
+  :is([data-state="start"], [data-state="feedback"]) main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 18rem auto; }
 }
 
 @media (max-width: 30rem) {
+  .plan dl { grid-template-columns: 1fr; gap: 0; }
+  .plan dd { margin-bottom: 0.7rem; }
   .bubble { width: 94%; padding: 0.55rem 0.9rem; }
   .bubble::after { left: 38%; }
   #caption { font-size: 0.98rem; line-height: 1.3; }

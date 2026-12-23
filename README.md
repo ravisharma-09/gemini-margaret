@@ -8,7 +8,7 @@ This is a simulation. Margaret is not a real person. Do not enter real student o
 
 ## Status
 
-In progress. You can speak or type to Margaret, she answers out loud, and she remembers the conversation. She warms up or pulls away depending on how you speak. Each session she has a different private reason for saying no, and gentle questions bring it out. If you seem truly distressed, the roleplay stops and you are sent to a trainer. When you press End session, you get short feedback on communication, consent and dignity, using your own words. Code checks that you really said each quote before it is shown.
+In progress. You read Margaret's care plan, then speak or type to her. She answers out loud, and she remembers the conversation. She warms up or pulls away depending on how you speak. Each session she has a different private reason for saying no, and gentle questions bring it out. If you seem truly distressed, the roleplay stops and you are sent to a trainer. When you press End session, you get short feedback on communication, consent and dignity, using your own words. Code checks that you really said each quote before it is shown.
 
 ## How to run it
 

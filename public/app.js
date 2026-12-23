@@ -17,8 +17,8 @@ let trust = 4;
 const REASONS = ["cold", "embarrassed", "washed"];
 const reason = REASONS[Math.floor(Math.random() * REASONS.length)];
 
-// The page is always in one state: idle, listening, thinking, speaking, ending, feedback or paused. style.css draws each one.
-let state = "idle";
+// The page is always in one state: start, idle, listening, thinking, speaking, ending, feedback or paused. style.css draws each one.
+let state = "start";
 
 function setState(newState, message = "") {
   state = newState;
@@ -175,6 +175,15 @@ function pauseRoleplay() {
   document.getElementById("pause").hidden = false;
   document.getElementById("pause-title").focus();
 }
+
+document.getElementById("begin").addEventListener("click", () => {
+  document.getElementById("start").hidden = true;
+  document.querySelector(".talk").hidden = false;
+  setState("idle", statusLine.textContent); // keep the "needs Chrome" message
+  // On a phone, focusing the text box would open the keyboard and hide Margaret.
+  (matchMedia("(pointer: fine)").matches ? input : micButton).focus({ preventScroll: true });
+  scrollTo(0, 0);
+});
 
 document.getElementById("restart").addEventListener("click", () => location.reload());
 document.getElementById("again").addEventListener("click", () => location.reload());

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-state="idle" data-mood="guarded">
+<body data-state="start" data-mood="guarded">
   <main>
     <section class="room" aria-label="Margaret's room">
       <svg class="window" viewBox="0 0 300 360" aria-hidden="true">
@@ -113,7 +113,33 @@
       </div>
     </section>
 
-    <section class="talk" aria-label="Your conversation">
+    <section id="start" class="sheet">
+      <h2>Before you meet Margaret</h2>
+      <p>You are a care student. It is morning, and you are going to offer Margaret help with a shower. Read her care plan first, as you would at work.</p>
+      <div class="plan">
+        <h3>Margaret's care plan</h3>
+        <dl>
+          <dt>About her</dt>
+          <dd>82 years old, with mild memory loss. She may forget what day it is, whether she had breakfast, and where she put her glasses.</dd>
+          <dt>Her life</dt>
+          <dd>She worked in a school library in a small country town. Her husband Jim has died. Her daughter Susan visits on Sundays.</dd>
+          <dt>She likes</dt>
+          <dd>Her rose garden, baking biscuits, and tea with milk.</dd>
+          <dt>Helps her feel safe</dt>
+          <dd>A calm voice, being asked first, knowing what will happen next, and her soft blue blanket.</dd>
+          <dt>Upsets her</dt>
+          <dd>Being hurried, being spoken to like a child, and people deciding things for her.</dd>
+          <dt>Showers</dt>
+          <dd>She sometimes says no. The plan does not say why.</dd>
+        </dl>
+        <p class="criterion">Course unit CHCAGE011, 1.1: reading the plan to learn her needs and preferences.</p>
+      </div>
+      <p><strong>Your goal is to treat her with respect, not to make her shower.</strong> She can say no.</p>
+      <p>Margaret is not a real person. If this practice upsets you, stop and talk to your trainer.</p>
+      <button id="begin" type="button">Meet Margaret</button>
+    </section>
+
+    <section class="talk" aria-label="Your conversation" hidden>
       <header>
         <h1>Talk with Margaret</h1>
         <button id="end" type="button" hidden>End session</button>
@@ -135,7 +161,7 @@
       </form>
     </section>
 
-    <section id="feedback" hidden>
+    <section id="feedback" class="sheet" hidden>
       <h2 id="feedback-title" tabindex="-1">Your feedback</h2>
       <p>This is about how you spoke with Margaret, not whether she had a shower. Your accent and grammar are not marked.</p>
       <div id="points"></div>
