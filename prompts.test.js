@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildMessages, isValidHistory } from "./prompts.js";
+import { buildMessages, isValidHistory, isValidReason } from "./prompts.js";
 
 const history = [
   { who: "student", text: "My name is Priya" },
@@ -9,16 +9,29 @@ const history = [
 ];
 
 test("every earlier message is sent to the model, in order", () => {
-  const messages = buildMessages(history, 4);
+  const messages = buildMessages(history, 4, "cold");
   assert.deepEqual(messages.map((m) => m.role), ["system", "user", "assistant", "user"]);
   assert.equal(messages[1].content, "My name is Priya");
 });
 
 test("the prompt changes with trust", () => {
-  const promptAt = (trust) => buildMessages(history, trust)[0].content;
+  const promptAt = (trust) => buildMessages(history, trust, "cold")[0].content;
   assert.match(promptAt(0), /does not trust this student/);
   assert.match(promptAt(4), /unsure about this student/);
   assert.match(promptAt(10), /She trusts this student/);
+});
+
+test("the prompt holds only this session's reason", () => {
+  const promptFor = (reason) => buildMessages(history, 4, reason)[0].content;
+  assert.match(promptFor("cold"), /freezing/);
+  assert.match(promptFor("embarrassed"), /undressed/);
+  assert.match(promptFor("washed"), /already washed/);
+  assert.doesNotMatch(promptFor("cold"), /undressed|already washed/);
+});
+
+test("only known reasons are accepted", () => {
+  assert.equal(isValidReason("washed"), true);
+  for (const bad of ["tired", "toString", undefined, null, 1]) assert.equal(isValidReason(bad), false);
 });
 
 test("only a proper conversation is accepted", () => {

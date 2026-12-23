@@ -8,7 +8,7 @@ This is a simulation. Margaret is not a real person. Do not enter real student o
 
 ## Status
 
-In progress. You can speak or type to Margaret, she answers out loud, and she remembers the conversation. She warms up or pulls away depending on how you speak. If you seem truly distressed, the roleplay stops and you are sent to a trainer. Feedback comes next.
+In progress. You can speak or type to Margaret, she answers out loud, and she remembers the conversation. She warms up or pulls away depending on how you speak. Each session she has a different private reason for saying no, and gentle questions bring it out. If you seem truly distressed, the roleplay stops and you are sent to a trainer. Feedback comes next.
 
 ## How to run it
 
@@ -24,6 +24,7 @@ Run the tests with `npm test`.
 
 - Page: HTML, CSS, JavaScript. Margaret and her room are drawn in SVG inside `public/index.html`
 - Font: Atkinson Hyperlegible Next, from Google Fonts
-- Voice in and out: the browser's built-in speech features (Chrome)
+- Voice in: the browser's built-in speech recognition (Chrome)
+- Voice out: `canopylabs/orpheus-v1-english` through the Groq API, with the browser's own voice as a backup. Accept the model's terms once in the Groq console before you use it
 - Server: Node.js and Express
 - AI model: `openai/gpt-oss-120b`, an open-source model, through the Groq API

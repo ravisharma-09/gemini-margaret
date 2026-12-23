@@ -1,5 +1,5 @@
 import express from "express";
-import { buildMessages, isValidHistory } from "./prompts.js";
+import { buildMessages, isValidHistory, isValidReason } from "./prompts.js";
 import { TONES, hasDistressPhrase, isValidTrust, updateTrust } from "./rules.js";
 import { shortenPauses } from "./voice.js";
 
@@ -63,8 +63,8 @@ async function askModel(messages) {
 }
 
 app.post("/chat", async (req, res) => {
-  const { history, trust } = req.body ?? {};
-  if (!isValidHistory(history) || !isValidTrust(trust)) {
+  const { history, trust, reason } = req.body ?? {};
+  if (!isValidHistory(history) || !isValidTrust(trust) || !isValidReason(reason)) {
     return res.status(400).json({ error: "That message could not be sent. Try a shorter one." });
   }
   // First check: clear phrases. This works even if the model is slow or down.
@@ -73,7 +73,7 @@ app.post("/chat", async (req, res) => {
     return res.json({ distress: true });
   }
   try {
-    const { distress, tone, reply } = await askModel(buildMessages(history, trust));
+    const { distress, tone, reply } = await askModel(buildMessages(history, trust, reason));
     // Second check: the model, for less obvious signs. Margaret's reply is thrown away.
     if (distress) {
       console.log("distress: found by model");

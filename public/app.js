@@ -12,6 +12,10 @@ const caption = document.getElementById("caption");
 let history = [];
 let trust = 4;
 
+// Why Margaret says no this time. The student has to find out by asking gently.
+const REASONS = ["cold", "embarrassed", "washed"];
+const reason = REASONS[Math.floor(Math.random() * REASONS.length)];
+
 // The page is always in one state: idle, listening, thinking, speaking or paused. style.css draws each one.
 let state = "idle";
 
@@ -195,7 +199,7 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ history: newHistory, trust }),
+      body: JSON.stringify({ history: newHistory, trust, reason }),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);

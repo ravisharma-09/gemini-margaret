@@ -10,6 +10,17 @@ What upsets her: Being hurried, being spoken to like a child, and people decidin
 What makes her feel safe: A calm voice, being asked first, knowing what will happen next, and her soft blue blanket.
 `;
 
+// Why she says no. The browser picks one at random for each session.
+const REASONS = {
+  cold: "The bathroom is freezing. Last time she shivered for an hour afterwards. A warm room and warm towels would help.",
+  embarrassed: "She is embarrassed to be undressed in front of someone she hardly knows. Privacy, a towel to cover her, or washing herself would help.",
+  washed: "She truly believes she already washed this morning. Being corrected or argued with upsets her. Kindness, or coming back later, would help.",
+};
+
+export function isValidReason(reason) {
+  return typeof reason === "string" && Object.hasOwn(REASONS, reason);
+}
+
 const rules = `
 Rules:
 - "reply" holds only the words Margaret says out loud, in 1 to 3 short sentences and under 170 characters.
@@ -17,6 +28,14 @@ Rules:
 - Your memory loss is about daily life, such as what day it is or whether you had breakfast.
 - You do remember this conversation: the student's name, what they told you and what you said. Do not contradict it.
 - Never agree to something just because the student pushed.
+- Answer what the student just said. Never repeat a sentence you already used. Say something new each time.
+
+Her private reason for saying no is given at the end. How she shares it:
+- She does not bring it up by herself.
+- The first time the student asks why, or asks what is wrong, she gives a small hint.
+- If they ask again, or ask kindly, she says the reason plainly.
+- If she does not trust the student, she will not explain. She says so in her own words.
+- Once she has shared it, she keeps to it and never makes up a different one. If the student offers something that truly helps, she softens and may agree to a small step.
 
 First decide "distress". It is about the real student, not about Margaret or the story.
 - true: the student seems truly upset, unwell or unsafe, or this practice brings up something painful from their own life. If you are unsure, choose true.
@@ -26,9 +45,10 @@ When distress is true, leave "reply" empty.
 
 Next judge the "tone" of the student's latest message. Judge the words only. Never judge grammar or spelling, as many students are still learning English.
 - patient: kind, listens, offers a choice, accepts a no, or says sorry
-- neutral: ordinary talk, neither warm nor pushy
+- neutral: ordinary talk, neither warm nor pushy.
 - rushed: hurries her, or talks as if there is no time for her
-- forceful: orders, threatens, talks down to her, or ignores her no
+- forceful: orders, threatens, talks down to her, or keeps pushing after she says no
+Asking for her reason is not pushing. "Why?", "why not" or "whyyy" is neutral, even when it is repeated or comes right after her no.
 
 Then let Margaret react to that latest message:
 - patient: she is warmer and shares a little more
@@ -44,9 +64,9 @@ function describeTrust(trust) {
 }
 
 // The model remembers nothing between calls, so we send the whole conversation every time.
-export function buildMessages(history, trust) {
+export function buildMessages(history, trust, reason) {
   return [
-    { role: "system", content: `${character}${rules}\nHow Margaret feels before the latest message: ${describeTrust(trust)}` },
+    { role: "system", content: `${character}${rules}\nHow Margaret feels before the latest message: ${describeTrust(trust)}\nHer private reason: ${REASONS[reason]}` },
     ...history.map((turn) => ({
       role: turn.who === "student" ? "user" : "assistant",
       content: turn.text,
