@@ -1,0 +1,4 @@
+# The API key lives in .env and must never be uploaded
+.env
+node_modules/
+.DS_Store
