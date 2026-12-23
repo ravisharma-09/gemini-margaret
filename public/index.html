@@ -9,12 +9,13 @@
 <body>
   <main>
     <h1>Talk with Margaret</h1>
-    <p>This is a simulation. Do not enter real student or resident data.</p>
+    <p>This is a simulation. Do not enter real student or resident data. If you use the microphone, Chrome may send your voice to Google to turn it into text.</p>
     <div id="transcript" role="log" aria-label="Conversation"></div>
     <p id="status" role="status"></p>
     <form id="form">
-      <label for="text">Your message</label>
+      <label for="text">Your message. Speak or type, then fix any wrong words before you send.</label>
       <input id="text" autocomplete="off" maxlength="1000" required>
+      <button id="mic" type="button">Speak</button>
       <button id="send">Send</button>
     </form>
   </main>

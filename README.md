@@ -8,7 +8,7 @@ This is a simulation. Margaret is not a real person. Do not enter real student o
 
 ## Status
 
-In progress. You can type to Margaret and she remembers the conversation. She warms up or pulls away depending on how you speak. Voice, the distress check and feedback come next.
+In progress. You can speak or type to Margaret, she answers out loud, and she remembers the conversation. She warms up or pulls away depending on how you speak. The distress check and feedback come next.
 
 ## How to run it
 
@@ -16,7 +16,7 @@ You need Node.js 22.9 or newer and a free API key from https://console.groq.com/
 
 1. `npm install`
 2. Create a file called `.env` with one line: `GROQ_API_KEY=your-key`
-3. `npm start`, then open http://localhost:3000
+3. `npm start`, then open http://localhost:3000 in Chrome
 
 Run the tests with `npm test`.
 
