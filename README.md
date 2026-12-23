@@ -8,10 +8,21 @@ This is a simulation. Margaret is not a real person. Do not enter real student o
 
 ## Status
 
-In progress. Nothing runs yet.
+In progress. You can type to Margaret and she remembers the conversation. Voice, trust, the distress check and feedback come next.
+
+## How to run it
+
+You need Node.js 22.9 or newer and a free API key from https://console.groq.com/keys
+
+1. `npm install`
+2. Create a file called `.env` with one line: `GROQ_API_KEY=your-key`
+3. `npm start`, then open http://localhost:3000
+
+Run the tests with `npm test`.
 
 ## Tools
 
 - Page: HTML, CSS, JavaScript
 - Voice in and out: the browser's built-in speech features (Chrome)
 - Server: Node.js and Express
+- AI model: `openai/gpt-oss-120b`, an open-source model, through the Groq API

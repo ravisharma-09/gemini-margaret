@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk with Margaret</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Talk with Margaret</h1>
+    <p>This is a simulation. Do not enter real student or resident data.</p>
+    <div id="transcript" role="log" aria-label="Conversation"></div>
+    <p id="status" role="status"></p>
+    <form id="form">
+      <label for="text">Your message</label>
+      <input id="text" autocomplete="off" maxlength="1000" required>
+      <button id="send">Send</button>
+    </form>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
