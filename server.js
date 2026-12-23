@@ -83,7 +83,10 @@ async function askModel(messages, schema) {
 function sendError(res, error, message) {
   console.error(error.message);
   const busy = error.status === 429;
-  res.status(busy ? 429 : 502).json({ error: busy ? "The free limit was reached. Wait a minute and try again." : message });
+  const limit = error.message.includes("per day")
+    ? "Today's free limit is used up. Please try again later."
+    : "The free limit was reached. Wait a minute and try again.";
+  res.status(busy ? 429 : 502).json({ error: busy ? limit : message });
 }
 
 app.post("/chat", async (req, res) => {
