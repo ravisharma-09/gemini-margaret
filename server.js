@@ -1,8 +1,13 @@
 import express from "express";
 import { buildMessages, isValidHistory } from "./prompts.js";
 import { TONES, hasDistressPhrase, isValidTrust, updateTrust } from "./rules.js";
+import { shortenPauses } from "./voice.js";
 
 const MODEL = "openai/gpt-oss-120b";
+const VOICE_MODEL = "canopylabs/orpheus-v1-english";
+
+// Acting directions for the voice model. They are not spoken.
+const VOICE_STYLE = { warm: "[warm]", guarded: "[gentle]", upset: "[upset]" };
 
 // The model must answer in exactly this shape.
 const chatSchema = {
@@ -20,22 +25,14 @@ const app = express();
 app.use(express.json());
 app.use(express.static("public"));
 
-async function askModel(messages) {
-  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+async function callGroq(path, body) {
+  const response = await fetch(`https://api.groq.com/openai/v1/${path}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
     },
-    body: JSON.stringify({
-      model: MODEL,
-      messages,
-      reasoning_effort: "low",
-      response_format: {
-        type: "json_schema",
-        json_schema: { name: "chat", strict: true, schema: chatSchema },
-      },
-    }),
+    body: JSON.stringify(body),
     signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) {
@@ -43,6 +40,19 @@ async function askModel(messages) {
     error.status = response.status;
     throw error;
   }
+  return response;
+}
+
+async function askModel(messages) {
+  const response = await callGroq("chat/completions", {
+    model: MODEL,
+    messages,
+    reasoning_effort: "low",
+    response_format: {
+      type: "json_schema",
+      json_schema: { name: "chat", strict: true, schema: chatSchema },
+    },
+  });
   const data = await response.json();
   console.log("tokens used:", data.usage);
   const answer = JSON.parse(data.choices[0].message.content);
@@ -80,6 +90,28 @@ app.post("/chat", async (req, res) => {
         ? "The free limit was reached. Wait a minute and try again."
         : "Margaret could not reply. Please try again.",
     });
+  }
+});
+
+// Margaret's voice. If this fails, the page uses the browser's own voice instead.
+app.post("/speech", async (req, res) => {
+  const { text, mood } = req.body ?? {};
+  const input = `${VOICE_STYLE[mood]} ${text}`;
+  // The voice model accepts at most 200 characters.
+  if (typeof text !== "string" || !Object.hasOwn(VOICE_STYLE, mood) || input.length > 200) {
+    return res.status(400).json({ error: "This text cannot be spoken." });
+  }
+  try {
+    const response = await callGroq("audio/speech", {
+      model: VOICE_MODEL,
+      voice: "hannah",
+      input,
+      response_format: "wav",
+    });
+    res.type("audio/wav").send(shortenPauses(Buffer.from(await response.arrayBuffer())));
+  } catch (error) {
+    console.error(error.message);
+    res.status(502).json({ error: "The voice is not available." });
   }
 });
 

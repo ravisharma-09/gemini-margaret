@@ -41,9 +41,34 @@ function addLine(who, text) {
 }
 
 speechSynthesis.getVoices(); // Chrome loads its voices late, so ask early
+const player = new Audio();
 
-// Voice out: the browser reads Margaret's reply aloud, and the caption lights up each word as she says it.
-function speak(text) {
+function stopVoice() {
+  player.pause();
+  speechSynthesis.cancel();
+  caption.querySelector(".now")?.classList.remove("now");
+}
+
+// Voice out: the server asks the voice model for audio. Returns false if it is not available.
+async function loadVoice(text) {
+  try {
+    const response = await fetch("/speech", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, mood: document.body.dataset.mood }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return false;
+    URL.revokeObjectURL(player.src);
+    player.src = URL.createObjectURL(await response.blob());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Margaret speaks, and the caption lights up each word as she says it.
+async function speak(text, hasVoice) {
   const words = [...text.matchAll(/\S+/g)].map((match) => {
     const word = document.createElement("span");
     word.textContent = match[0];
@@ -51,19 +76,40 @@ function speak(text) {
   });
   caption.replaceChildren(...words.flatMap(({ word }) => [word, " "]));
 
+  const lightUp = (charIndex) => {
+    const current = words.findLast(({ start }) => start <= charIndex);
+    for (const { word } of words) word.classList.toggle("now", word === current?.word);
+  };
+  const finish = () => {
+    if (state !== "speaking") return;
+    stopVoice();
+    setState("idle");
+  };
+  setState("speaking", "Margaret is speaking.");
+
+  if (hasVoice) {
+    player.onended = player.onerror = finish;
+    try {
+      await player.play();
+      // shortcut: the voice model gives no word times, so we guess from how much audio has played. Use real word times if a model offers them.
+      const follow = () => {
+        if (player.paused) return;
+        lightUp((player.currentTime / player.duration) * text.length);
+        requestAnimationFrame(follow);
+      };
+      return follow();
+    } catch {
+      if (state !== "speaking") return; // the student interrupted her
+    }
+  }
+
+  // Backup: the browser's own voice.
   const speech = new SpeechSynthesisUtterance(text);
   speech.lang = "en-AU";
   speech.voice = speechSynthesis.getVoices().find((voice) => voice.lang === "en-AU") ?? null;
   speech.rate = 0.9;
-  speech.onboundary = (event) => {
-    const current = words.findLast(({ start }) => start <= event.charIndex);
-    for (const { word } of words) word.classList.toggle("now", word === current?.word);
-  };
-  speech.onend = speech.onerror = () => {
-    for (const { word } of words) word.classList.remove("now");
-    if (state === "speaking") setState("idle");
-  };
-  setState("speaking", "Margaret is speaking.");
+  speech.onboundary = (event) => lightUp(event.charIndex);
+  speech.onend = speech.onerror = finish;
   speechSynthesis.speak(speech);
 }
 
@@ -100,7 +146,7 @@ if (recognition) {
 
   micButton.addEventListener("click", () => {
     if (state === "listening") return recognition.stop();
-    speechSynthesis.cancel(); // so the microphone does not hear Margaret
+    stopVoice(); // so the microphone does not hear Margaret
     micProblem = "";
     recognition.start();
     setState("listening", "Listening. Press Stop when you finish.");
@@ -115,7 +161,7 @@ if (recognition) {
 
 // The student may be in real distress. Stop the roleplay, and do not let Margaret speak again.
 function pauseRoleplay() {
-  speechSynthesis.cancel();
+  stopVoice();
   history = [];
   transcript.replaceChildren();
   setState("paused");
@@ -141,7 +187,7 @@ form.addEventListener("submit", async (event) => {
   const newHistory = [...history, { who: "student", text }];
   setState("thinking", "Margaret is thinking.");
   recognition?.abort();
-  speechSynthesis.cancel();
+  stopVoice();
   const line = addLine("student", text);
   input.value = "";
 
@@ -158,8 +204,9 @@ form.addEventListener("submit", async (event) => {
     history = [...newHistory, { who: "margaret", text: data.reply }];
     trust = data.trust;
     showMood();
+    const hasVoice = await loadVoice(data.reply);
     addLine("margaret", data.reply);
-    speak(data.reply);
+    speak(data.reply, hasVoice);
   } catch (error) {
     // Put the message back in the box, so the student can send it again.
     line.remove();
