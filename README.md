@@ -8,7 +8,7 @@ This is a simulation. Margaret is not a real person. Do not enter real student o
 
 ## Status
 
-In progress. You can type to Margaret and she remembers the conversation. Voice, trust, the distress check and feedback come next.
+In progress. You can type to Margaret and she remembers the conversation. She warms up or pulls away depending on how you speak. Voice, the distress check and feedback come next.
 
 ## How to run it
 

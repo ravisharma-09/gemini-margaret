@@ -6,6 +6,7 @@ const sendButton = document.getElementById("send");
 
 // The whole conversation. This list is Margaret's memory.
 let history = [];
+let trust = 4;
 
 function show(who, text) {
   const line = document.createElement("p");
@@ -26,12 +27,13 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ history: newHistory }),
+      body: JSON.stringify({ history: newHistory, trust }),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
 
     history = [...newHistory, { who: "margaret", text: data.reply }];
+    trust = data.trust;
     show("student", text);
     show("margaret", data.reply);
     input.value = "";

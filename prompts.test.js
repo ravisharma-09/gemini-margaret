@@ -9,9 +9,16 @@ const history = [
 ];
 
 test("every earlier message is sent to the model, in order", () => {
-  const messages = buildMessages(history);
+  const messages = buildMessages(history, 4);
   assert.deepEqual(messages.map((m) => m.role), ["system", "user", "assistant", "user"]);
   assert.equal(messages[1].content, "My name is Priya");
+});
+
+test("the prompt changes with trust", () => {
+  const promptAt = (trust) => buildMessages(history, trust)[0].content;
+  assert.match(promptAt(0), /does not trust this student/);
+  assert.match(promptAt(4), /unsure about this student/);
+  assert.match(promptAt(10), /She trusts this student/);
 });
 
 test("only a proper conversation is accepted", () => {

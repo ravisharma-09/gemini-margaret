@@ -1,7 +1,19 @@
 import express from "express";
 import { buildMessages, isValidHistory } from "./prompts.js";
+import { TONES, isValidTrust, updateTrust } from "./rules.js";
 
 const MODEL = "openai/gpt-oss-120b";
+
+// The model must answer in exactly this shape.
+const chatSchema = {
+  type: "object",
+  properties: {
+    tone: { type: "string", enum: TONES },
+    reply: { type: "string" },
+  },
+  required: ["tone", "reply"],
+  additionalProperties: false,
+};
 
 const app = express();
 app.use(express.json());
@@ -14,7 +26,15 @@ async function askModel(messages) {
       "Content-Type": "application/json",
       Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
     },
-    body: JSON.stringify({ model: MODEL, messages, reasoning_effort: "low" }),
+    body: JSON.stringify({
+      model: MODEL,
+      messages,
+      reasoning_effort: "low",
+      response_format: {
+        type: "json_schema",
+        json_schema: { name: "chat", strict: true, schema: chatSchema },
+      },
+    }),
     signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) {
@@ -24,18 +44,23 @@ async function askModel(messages) {
   }
   const data = await response.json();
   console.log("tokens used:", data.usage);
-  const reply = data.choices[0].message.content?.trim();
-  if (!reply) throw new Error("The model sent an empty reply");
-  return reply;
+  const answer = JSON.parse(data.choices[0].message.content);
+  if (!TONES.includes(answer.tone) || !answer.reply?.trim()) {
+    throw new Error("The model sent an incomplete answer");
+  }
+  return answer;
 }
 
 app.post("/chat", async (req, res) => {
-  const history = req.body?.history;
-  if (!isValidHistory(history)) {
+  const { history, trust } = req.body ?? {};
+  if (!isValidHistory(history) || !isValidTrust(trust)) {
     return res.status(400).json({ error: "That message could not be sent. Try a shorter one." });
   }
   try {
-    res.json({ reply: await askModel(buildMessages(history)) });
+    const { tone, reply } = await askModel(buildMessages(history, trust));
+    const newTrust = updateTrust(trust, tone);
+    console.log(`tone: ${tone}, trust: ${trust} -> ${newTrust}`);
+    res.json({ tone, reply, trust: newTrust });
   } catch (error) {
     console.error(error.message);
     const busy = error.status === 429;
