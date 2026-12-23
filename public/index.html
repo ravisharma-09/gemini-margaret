@@ -4,20 +4,135 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Talk with Margaret</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-state="idle" data-mood="guarded">
   <main>
-    <h1>Talk with Margaret</h1>
-    <p>This is a simulation. Do not enter real student or resident data. If you use the microphone, Chrome may send your voice to Google to turn it into text.</p>
-    <div id="transcript" role="log" aria-label="Conversation"></div>
-    <p id="status" role="status"></p>
-    <form id="form">
-      <label for="text">Your message. Speak or type, then fix any wrong words before you send.</label>
-      <input id="text" autocomplete="off" maxlength="1000" required>
-      <button id="mic" type="button">Speak</button>
-      <button id="send">Send</button>
-    </form>
+    <section class="room" aria-label="Margaret's room">
+      <svg class="window" viewBox="0 0 300 360" aria-hidden="true">
+        <rect x="20" y="16" width="260" height="300" rx="10" fill="#fff"/>
+        <clipPath id="glass"><path d="M36 32H143V159H36zM157 32H264V159H157zM36 173H143V300H36zM157 173H264V300H157z"/></clipPath>
+        <g clip-path="url(#glass)">
+          <path fill="#8ed8f2" d="M30 30h240v280H30z"/>
+          <circle cx="215" cy="85" r="30" fill="#ffd45c"/>
+          <g class="cloud" fill="#fff"><circle cx="80" cy="96" r="18"/><circle cx="104" cy="86" r="24"/><circle cx="130" cy="98" r="17"/><path d="M78 96h54v19H78z"/></g>
+          <path fill="#5fbf7f" d="M30 235q70-60 140-15t110-20v120H30z"/>
+          <path fill="#2f9a67" d="M30 272q80-32 150-6t100-10v60H30z"/>
+          <g fill="#d81e4a"><circle cx="62" cy="280" r="8"/><circle cx="92" cy="268" r="8"/><circle cx="118" cy="286" r="8"/><circle cx="188" cy="284" r="8"/><circle cx="222" cy="272" r="8"/><circle cx="248" cy="289" r="8"/></g>
+        </g>
+        <path fill="#1b7f5c" d="M6 8h62q4 130-34 196l14 112H6zM294 8h-62q-4 130 34 196l-14 112h42z"/>
+        <path fill="none" stroke="#136147" stroke-width="4" stroke-linecap="round" d="M26 22q4 110-10 178M46 22q0 100-22 170M274 22q-4 110 10 178M254 22q0 100 22 170"/>
+        <rect x="0" y="0" width="300" height="16" rx="8" fill="#2a1238"/>
+        <rect x="4" y="314" width="292" height="22" rx="6" fill="#fff"/>
+      </svg>
+
+      <svg class="margaret" viewBox="0 0 1000 760" role="img" aria-label="Margaret, an older woman with silver curls, sits in a green armchair with a blue blanket and a cup of tea">
+        <!-- books beside the chair -->
+        <g>
+          <rect x="22" y="672" width="150" height="30" rx="5" fill="#d81e4a"/><rect x="38" y="642" width="126" height="30" rx="5" fill="#f5b21b"/><rect x="28" y="614" width="136" height="28" rx="5" fill="#2646d4"/>
+          <path stroke="#fff" stroke-width="5" d="M44 672v30M58 642v30M48 614v28"/>
+        </g>
+
+        <!-- side table, biscuits and the roses that open as trust grows -->
+        <g>
+          <path fill="#7a2f57" d="M826 600h28v98h-28z"/><ellipse cx="840" cy="702" rx="72" ry="14" fill="#7a2f57"/>
+          <ellipse cx="840" cy="596" rx="142" ry="22" fill="#7a2f57"/><ellipse cx="840" cy="588" rx="142" ry="22" fill="#9c4170"/>
+          <g class="rose rose-1"><path class="stem" d="M850 500Q846 400 838 326"/><path fill="#1b7f5c" d="M845 420q-40-4-46-38 40 0 46 38"/>
+            <g class="bloom"><g fill="#d81e4a"><circle cx="838" cy="290" r="24"/><circle cx="814" cy="310" r="24"/><circle cx="862" cy="310" r="24"/><circle cx="824" cy="334" r="24"/><circle cx="853" cy="334" r="24"/></g><circle cx="838" cy="314" r="24" fill="#f04a70"/><path class="swirl" d="M838 314q-7-8 2-12 13-2 12 11-2 15-18 12-15-5-10-20"/></g></g>
+          <g class="rose rose-2"><path class="stem" d="M844 500Q800 440 776 398"/>
+            <g class="bloom"><g fill="#d81e4a"><circle cx="772" cy="364" r="20"/><circle cx="752" cy="380" r="20"/><circle cx="792" cy="380" r="20"/><circle cx="761" cy="400" r="20"/><circle cx="784" cy="400" r="20"/></g><circle cx="772" cy="383" r="20" fill="#f04a70"/><path class="swirl" d="M772 383q-6-7 2-10 11-2 10 9-2 12-15 10-13-4-8-17"/></g></g>
+          <g class="rose rose-3"><path class="stem" d="M858 500Q896 450 912 412"/><path fill="#1b7f5c" d="M884 464q4-34 38-34-4 34-38 34"/>
+            <g class="bloom"><g fill="#d81e4a"><circle cx="916" cy="378" r="20"/><circle cx="896" cy="394" r="20"/><circle cx="936" cy="394" r="20"/><circle cx="905" cy="414" r="20"/><circle cx="928" cy="414" r="20"/></g><circle cx="916" cy="397" r="20" fill="#f04a70"/><path class="swirl" d="M916 397q-6-7 2-10 11-2 10 9-2 12-15 10-13-4-8-17"/></g></g>
+          <path fill="#8ed8f2" d="M816 486h72l-8 26q26 22 20 50-6 26-48 26t-48-26q-6-28 20-50z"/><path fill="#fff" opacity=".55" d="M822 526q-14 16-8 36 4 10 12 14-6-24 6-46z"/>
+          <ellipse cx="752" cy="588" rx="44" ry="9" fill="#fff"/><g fill="#d98a3d"><ellipse cx="736" cy="578" rx="21" ry="8"/><ellipse cx="766" cy="578" rx="21" ry="8"/><ellipse cx="752" cy="567" rx="21" ry="8"/></g>
+        </g>
+
+        <!-- armchair -->
+        <path fill="#136147" d="M196 704h36l-6 40h-24zM608 704h36l-6 40h-24z"/>
+        <path fill="#1b7f5c" d="M200 700V330Q196 116 420 112q224 4 220 218v370z"/>
+        <path fill="#136147" d="M250 690V338q-2-172 170-176 172 4 170 176v352z"/>
+        <g fill="#1b7f5c"><circle cx="300" cy="260" r="7"/><circle cx="540" cy="260" r="7"/><circle cx="282" cy="360" r="7"/><circle cx="558" cy="360" r="7"/><circle cx="280" cy="450" r="7"/><circle cx="560" cy="450" r="7"/></g>
+
+        <g class="body">
+          <path fill="#e5a582" d="M384 396h72v84h-72z"/>
+          <path fill="#f5b21b" d="M232 720q-8-206 98-250 30-14 54-20 36 34 72 0 24 6 54 20 106 44 98 250z"/>
+          <path fill="#6fb7dc" d="M376 452l44 128 44-128q-44 34-88 0z"/>
+          <path fill="#f6dbe4" d="M376 446l-22 14 34 44 32-26zM464 446l22 14-34 44-32-26z"/>
+          <path fill="none" stroke="#c98605" stroke-width="5" stroke-linecap="round" d="M368 460l52 128v60M472 460l-46 112M318 520q-14 60-8 100M522 520q14 60 8 100"/>
+          <g transform="translate(336 516)"><circle r="15" fill="#d81e4a"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M0 0q-4-5 1-7 8-1 7 7-1 9-11 7"/></g>
+        </g>
+
+        <g class="head">
+          <g fill="#cfc6e6"><circle cx="318" cy="300" r="46"/><circle cx="522" cy="300" r="46"/><circle cx="322" cy="358" r="38"/><circle cx="518" cy="358" r="38"/><circle cx="420" cy="196" r="60"/></g>
+          <g fill="#f5f2fc"><circle cx="330" cy="246" r="46"/><circle cx="372" cy="204" r="46"/><circle cx="424" cy="186" r="48"/><circle cx="474" cy="206" r="46"/><circle cx="512" cy="248" r="46"/><circle cx="308" cy="318" r="34"/><circle cx="532" cy="318" r="34"/></g>
+          <path fill="#f2bc9b" d="M322 300q0-104 98-104t98 104q0 62-28 100-30 38-70 38t-70-38q-28-38-28-100z"/>
+          <g fill="#f2bc9b"><ellipse cx="320" cy="330" rx="15" ry="22"/><ellipse cx="520" cy="330" rx="15" ry="22"/></g>
+          <g fill="#fff"><circle cx="318" cy="360" r="8"/><circle cx="522" cy="360" r="8"/></g>
+          <g class="cheeks" fill="#ee6f7f"><ellipse cx="354" cy="364" rx="25" ry="18"/><ellipse cx="486" cy="364" rx="25" ry="18"/></g>
+          <g class="lines" fill="none" stroke="#cf8f6c" stroke-width="3.5" stroke-linecap="round"><path d="M386 254q34-8 68 0M394 268q26-5 52 0M334 316l-9-6M334 326l-11 1M506 316l9-6M506 326l11 1M362 344q14 7 28 0M450 344q14 7 28 0M376 376q-8 14-4 28M464 376q8 14 4 28"/></g>
+          <g class="eyes">
+            <g fill="#fff"><ellipse cx="376" cy="320" rx="22" ry="17"/><ellipse cx="464" cy="320" rx="22" ry="17"/></g>
+            <g class="gaze"><g fill="#3f7fb5"><circle cx="377" cy="321" r="12"/><circle cx="463" cy="321" r="12"/></g><g fill="#2a1238"><circle cx="377" cy="321" r="6.5"/><circle cx="463" cy="321" r="6.5"/></g><g fill="#fff"><circle cx="381" cy="316" r="3.5"/><circle cx="467" cy="316" r="3.5"/></g></g>
+            <g class="lids" fill="#e9ad8a"><ellipse cx="376" cy="319" rx="24" ry="20"/><ellipse cx="464" cy="319" rx="24" ry="20"/></g>
+            <path fill="none" stroke="#2a1238" stroke-width="5" stroke-linecap="round" d="M353 316q22-24 46 0M441 316q24-24 46 0"/>
+          </g>
+          <g fill="none" stroke="#a99cc4" stroke-width="9" stroke-linecap="round"><path class="brow-left" d="M350 288q22-15 48-5"/><path class="brow-right" d="M442 283q26-10 48 5"/></g>
+          <path fill="none" stroke="#cf8f6c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M422 322q-3 24-13 34 8 10 23 3"/>
+          <g fill="none" stroke="#a83248" stroke-width="7" stroke-linecap="round">
+            <path class="mouth mouth-warm" d="M384 386q36 32 72 0"/><path class="mouth mouth-guarded" d="M394 395q26 6 52 0"/><path class="mouth mouth-upset" d="M390 404q30-20 60 0"/>
+          </g>
+          <g class="mouth-talk"><ellipse cx="420" cy="396" rx="24" ry="17" fill="#7c1c33"/><path fill="#ee6f7f" d="M404 405q16-9 32 0-16 11-32 0z"/><path fill="#fff" d="M404 386q16-8 32 0l-3 5h-26z"/></g>
+          <g fill="#f5f2fc"><circle cx="352" cy="232" r="26"/><circle cx="388" cy="218" r="25"/><circle cx="428" cy="214" r="25"/><circle cx="466" cy="222" r="25"/><circle cx="494" cy="242" r="24"/></g>
+          <g fill="none" stroke="#cfc6e6" stroke-width="5" stroke-linecap="round"><path d="M340 236q4-16 20-12M378 222q4-16 20-12M420 216q6-16 20-10M458 226q6-14 20-8M330 200q8-16 24-14M480 184q16-2 22 14M402 162q12-12 28-6M300 320q0-14 12-18M540 320q0-14-12-18"/></g>
+          <!-- her lost glasses are on top of her head -->
+          <g fill="#8ed8f2" fill-opacity=".55" stroke="#d81e4a" stroke-width="7"><circle cx="382" cy="180" r="25"/><circle cx="460" cy="180" r="25"/><path fill="none" stroke-linecap="round" d="M407 176q14-10 28 0M357 178l-22 16M485 178l22 16"/></g>
+        </g>
+
+        <!-- arms, tea and blanket -->
+        <path fill="#2646d4" d="M176 742q-2-96 60-108 184-34 368 0 62 12 60 108z"/>
+        <g fill="none" stroke="#5e7bf0" stroke-width="7" stroke-linecap="round"><path d="M214 672q206-44 412 0M196 710q224-42 448 0"/><path stroke-dasharray="1 20" d="M204 692q216-44 432 0"/></g>
+        <path stroke="#2646d4" stroke-width="7" stroke-linecap="round" d="M190 742v14M226 742v14M262 742v14M298 742v14M334 742v14M370 742v14M406 742v14M442 742v14M478 742v14M514 742v14M550 742v14M586 742v14M622 742v14M652 742v14"/>
+        <path fill="none" stroke="#f5b21b" stroke-width="62" stroke-linecap="round" d="M270 560q-6 80 84 72M570 560q6 80-84 72"/>
+        <path fill="none" stroke="#c98605" stroke-width="5" stroke-linecap="round" d="M352 602q8 30 0 60M488 602q-8 30 0 60"/>
+        <g class="steam" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M402 566q-14-16 0-32t0-32"/><path d="M436 566q-14-16 0-32t0-32"/></g>
+        <path fill="none" stroke="#fff" stroke-width="10" d="M462 602q30-4 26 18-4 18-32 16"/>
+        <path fill="#fff" d="M368 582h104q2 74-52 74t-52-74z"/><ellipse cx="420" cy="583" rx="52" ry="10" fill="#f6dbe4"/><ellipse cx="420" cy="584" rx="43" ry="7" fill="#b86b3a"/>
+        <circle cx="420" cy="618" r="10" fill="#d81e4a"/><path fill="#1b7f5c" d="M430 620q14-8 18 2-10 8-18-2zM410 620q-14-8-18 2 10 8 18-2z"/>
+        <g fill="#f2bc9b"><path d="M352 606q34-8 38 8 2 10-10 12 8 10-4 18-20 10-36 0-10-20 12-38zM488 606q-34-8-38 8-2 10 10 12-8 10 4 18 20 10 36 0 10-20-12-38z"/></g>
+        <path fill="none" stroke="#cf8f6c" stroke-width="3" stroke-linecap="round" d="M362 626h18M362 638h14M478 626h-18M478 638h-14"/>
+        <!-- chair arms in front -->
+        <path fill="#1b7f5c" d="M146 720V566q2-50 50-50t50 50v154zM594 720V566q2-50 50-50t50 50v154z"/>
+        <path fill="none" stroke="#136147" stroke-width="6" stroke-linecap="round" d="M170 700V570q4-28 26-28M670 700V570q-4-28-26-28"/>
+      </svg>
+
+      <div class="bubble" aria-hidden="true">
+        <p id="caption">Margaret is in her room. Say hello when you are ready.</p>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
+    </section>
+
+    <section class="talk" aria-label="Your conversation">
+      <header>
+        <h1>Talk with Margaret</h1>
+        <p>This is a simulation. Do not enter real student or resident data. If you use the microphone, Chrome may send your voice to Google to turn it into text.</p>
+      </header>
+      <div id="transcript" role="log" aria-label="Conversation" tabindex="0"></div>
+      <form id="form">
+        <label for="text">Speak or type. Fix any wrong words before you send.</label>
+        <textarea id="text" rows="2" autocomplete="off" maxlength="1000" required></textarea>
+        <p id="status" role="status"></p>
+        <div class="controls">
+          <button id="mic" type="button">
+            <span class="ring" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g class="icon-mic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></g><rect class="icon-stop" x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></svg>
+            <span id="mic-label">Speak</span>
+          </button>
+          <button id="send">Send</button>
+        </div>
+      </form>
+    </section>
   </main>
   <script src="app.js"></script>
 </body>

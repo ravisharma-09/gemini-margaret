@@ -22,7 +22,8 @@ Run the tests with `npm test`.
 
 ## Tools
 
-- Page: HTML, CSS, JavaScript
+- Page: HTML, CSS, JavaScript. Margaret and her room are drawn in SVG inside `public/index.html`
+- Font: Atkinson Hyperlegible Next, from Google Fonts
 - Voice in and out: the browser's built-in speech features (Chrome)
 - Server: Node.js and Express
 - AI model: `openai/gpt-oss-120b`, an open-source model, through the Groq API
