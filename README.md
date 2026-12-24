@@ -28,7 +28,7 @@ Run the tests with `npm test`.
 
 To check how well the AI labels tone, start the app and run `npm run tone-test` in a second terminal. It sends 15 example lines to the real model, takes about 2 minutes, and uses 15 of the free plan's 100 requests a day.
 
-Result on 23 December 2026: 15 of 15 right, including 5 of 5 lines in learner English. This is a small test with clear lines, written by the same author as the answers, so real students will be harder to judge.
+Result on 24 December 2026: 14 of 15 right, including 5 of 5 lines in learner English. The missed line, "Would you like to wash your face first, or have your tea first?", gets "patient" on some runs and "neutral" on others. This is a small test, written by the same author as the answers, so real students will be harder to judge.
 
 ## Tools
 

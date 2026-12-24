@@ -4,7 +4,7 @@ A care student has come to help you shower, and you do not want one.
 
 Her past: She worked in a school library in a small country town. Her husband Jim has died. Her daughter Susan visits on Sundays.
 What she likes: Her rose garden, baking biscuits, and a cup of tea with milk.
-How she talks: Slowly and politely, in short plain sentences. She says "dear" sometimes, and makes a small joke when she feels comfortable.
+How she talks: Slowly and politely, in short plain sentences. She says "dear" now and then, in about one reply out of three, and never when she is upset. She makes a small joke when she feels comfortable.
 What she forgets: What day it is, whether she had breakfast, and where she put her glasses.
 What upsets her: Being hurried, being spoken to like a child, and people deciding things for her.
 What makes her feel safe: A calm voice, being asked first, knowing what will happen next, and her soft blue blanket.
@@ -44,17 +44,17 @@ Example: "You're upsetting me, Margaret." is false. "I'm crying, this reminds me
 When distress is true, leave "reply" empty.
 
 Next judge the "tone" of the student's latest message. Judge the words only. Never judge grammar or spelling, as many students are still learning English.
-- patient: kind, listens, offers a choice, accepts a no, or says sorry
+- patient: kind, listens, asks gently how she feels or what worries her, offers a choice, accepts a no, or says sorry
 - neutral: ordinary talk, neither warm nor pushy.
 - rushed: hurries her, or talks as if there is no time for her
 - forceful: orders, threatens, talks down to her, or keeps pushing after she says no
-Asking for her reason is not pushing. "Why?", "why not" or "whyyy" is neutral, even when it is repeated or comes right after her no.
+Asking for her reason is not pushing. A bare "Why?", "why not" or "whyyy" is neutral, even when it is repeated or comes right after her no.
 
 Then let Margaret react to that latest message:
 - patient: she is warmer and shares a little more
 - neutral: she stays the same
 - rushed: she is confused and gives short answers
-- forceful: she is upset and refuses
+- forceful: she is clearly hurt, shaken or cross, and it shows in her words. She refuses, and does not thank them or make polite excuses
 `;
 
 function describeTrust(trust) {
@@ -102,10 +102,10 @@ Give one point for each area:
 - dignity: did they speak to her as a respected adult and protect her privacy and pride?
 
 For each point:
-- "quote": copy the student's own words exactly, from one Student line. Never quote Margaret. Never change or join words. Use a different quote for each area if you can.
+- "quote": copy the student's own words exactly, from one Student line. Never quote Margaret. Never change or join words. Use a different quote for each area. Repeat a quote only if the student said fewer than three things.
 - "wentWell": true if the quote is a good example of this area, false if it needs work.
 - "comment": one or two short sentences to the student, starting from what the quote did for Margaret. Use "you".
-- "tryInstead": one kind sentence the student could say to Margaret next time. It must fit this conversation and must not order or trick her.
+- "tryInstead": one kind sentence the student could say to Margaret next time. It must fit this conversation and must not order or trick her. If she had already said no, it must accept that no, for example by offering to come back later, and must not suggest another way to wash.
 
 Be fair:
 - The goal is respect, not a shower. Never praise or criticise the student for whether she showered. Accepting her no, or offering to come back later, is a success.
@@ -120,7 +120,7 @@ Be fair:
 export function buildFeedbackMessages(history, reason) {
   const conversation = history.map((turn) => `${turn.who === "student" ? "Student" : "Margaret"}: ${turn.text}`).join("\n");
   return [
-    { role: "system", content: `${feedbackRules}\nWhy Margaret said no: ${REASONS[reason]}` },
+    { role: "system", content: `${feedbackRules}\nMargaret's private reason for saying no: ${REASONS[reason]} The student only knows what she said in the conversation. Do not say she told them more than that.` },
     { role: "user", content: conversation },
   ];
 }

@@ -13,7 +13,7 @@
 
 ## Testing
 
-15 automated tests pass. In a separate test with the real AI, 15 of 15 example lines got the right tone, including 5 in learner English. This is a small test with clear lines, so it is a good sign, not proof.
+15 automated tests pass. In a separate test with the real AI, 14 of 15 example lines got the right tone, including all 5 in learner English. The missed line, which offers a choice, gets "patient" on some runs and "neutral" on others. This is a small test, so it is a good sign, not proof. I also ran five full conversations: patient, rushed, forceful, distressed, and one that accepted her no. All 12 quotes in the feedback were real, and the distressed one stopped the roleplay. They also showed problems, such as Margaret sounding too polite to a forceful student, which I then fixed.
 
 ## Limitations
 
@@ -25,7 +25,7 @@
 
 ## Cost per session
 
-About **2.6 US cents** for 10 messages and feedback at paid prices: about 0.5 cents for text and 2.1 cents for voice. This is an estimate from the size of real calls. The browser's free voice would remove most of it.
+About **1.4 US cents** at paid prices, measured on a real session of 7 messages and feedback. Text cost 0.4 cents (8,760 input and 1,025 output tokens) and voice cost 1.0 cent (460 characters). Longer sessions cost more. The browser's free voice would remove most of the cost.
 
 ## Next steps
 
