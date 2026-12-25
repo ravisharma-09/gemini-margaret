@@ -36,3 +36,10 @@ export function isRealQuote(quote, history) {
   const words = onlyWords(quote);
   return words !== "" && history.some((turn) => turn.who === "student" && ` ${onlyWords(turn.text)} `.includes(` ${words} `));
 }
+
+// Margaret does not call a rushed or forceful student "dear". The model often ignored this rule, so the code removes the word.
+export function removeDear(reply) {
+  return reply
+    .replace(/(^|[.!?]\s+)dear,\s*(\p{L})/giu, (match, before, letter) => before + letter.toUpperCase())
+    .replace(/(?<!\b(?:oh|my)),?\s+dear(?=[,.!?]|$)/gi, "");
+}
