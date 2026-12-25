@@ -13,7 +13,7 @@
 
 ## Testing
 
-16 automated tests pass. In a separate test with the real AI, 15 of 15 example lines got the right tone, including all 5 in learner English. An earlier version got 14. This is a small test, so it is a good sign, not proof: outside it, the kind question "Is there something worrying you about the shower?" is still labelled neutral, not patient. I also ran five full conversations: patient, rushed, forceful, distressed, and one that accepted her no. All 12 quotes in the feedback were real, and the distressed one stopped the roleplay. They also showed problems, such as Margaret sounding too polite to a forceful student, which I then fixed.
+17 automated tests pass. In a separate test with the real AI, 15 of 15 example lines got the right tone, including all 5 in learner English. An earlier version got 14. This is a small test, so it is a good sign, not proof: outside it, the kind question "Is there something worrying you about the shower?" is still labelled neutral, not patient. I also ran five full conversations: patient, rushed, forceful, distressed, and one that accepted her no. All 12 quotes in the feedback were real, and the distressed one stopped the roleplay. They also showed problems, such as Margaret sounding too polite to a forceful student, which I then fixed.
 
 ## Limitations
 

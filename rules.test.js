@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hasDistressPhrase, isRealQuote, updateTrust, isValidTrust } from "./rules.js";
+import { hasDistressPhrase, isRealQuote, updateTrust, isValidTrust, removeDear } from "./rules.js";
 
 test("each tone changes trust by the agreed amount", () => {
   assert.equal(updateTrust(4, "patient"), 5);
@@ -67,4 +67,12 @@ test("a quote must be the student's own words", () => {
   assert.equal(isRealQuote("I would rather not.", history), false); // Margaret said it
   assert.equal(isRealQuote("", history), false);
   assert.equal(isRealQuote("...", history), false);
+});
+
+test("dear is removed cleanly from a reply", () => {
+  assert.equal(removeDear("No, dear. I'm not ready."), "No. I'm not ready.");
+  assert.equal(removeDear("I'm sorry, dear, but I don't want one."), "I'm sorry, but I don't want one.");
+  assert.equal(removeDear("Dear, i said no. Dear, please stop."), "I said no. Please stop.");
+  assert.equal(removeDear("No thank you dear"), "No thank you");
+  assert.equal(removeDear("Oh dear. My dear Jim never rushed me."), "Oh dear. My dear Jim never rushed me.");
 });

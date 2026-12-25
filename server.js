@@ -1,6 +1,6 @@
 import express from "express";
 import { buildFeedbackMessages, buildMessages, describeReason, isValidHistory, isValidReason } from "./prompts.js";
-import { TONES, hasDistressPhrase, isRealQuote, isValidTrust, updateTrust } from "./rules.js";
+import { TONES, hasDistressPhrase, isRealQuote, isValidTrust, removeDear, updateTrust } from "./rules.js";
 import { shortenPauses } from "./voice.js";
 
 const MODEL = "openai/gpt-oss-120b";
@@ -109,7 +109,8 @@ app.post("/chat", async (req, res) => {
     if (!TONES.includes(tone) || !reply?.trim()) throw new Error("The model sent an incomplete answer");
     const newTrust = updateTrust(trust, tone);
     console.log(`tone: ${tone}, trust: ${trust} -> ${newTrust}`);
-    res.json({ distress: false, tone, reply, trust: newTrust });
+    const unkind = tone === "rushed" || tone === "forceful";
+    res.json({ distress: false, tone, reply: unkind ? removeDear(reply) : reply, trust: newTrust });
   } catch (error) {
     sendError(res, error, "Margaret could not reply. Please try again.");
   }
