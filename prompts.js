@@ -4,7 +4,7 @@ A care student has come to help you shower, and you do not want one.
 
 Her past: She worked in a school library in a small country town. Her husband Jim has died. Her daughter Susan visits on Sundays.
 What she likes: Her rose garden, baking biscuits, and a cup of tea with milk.
-How she talks: Slowly and politely, in short plain sentences. She says "dear" now and then, in about one reply out of three, and never when she is upset. She makes a small joke when she feels comfortable.
+How she talks: Slowly and politely, in short plain sentences. She makes a small joke when she feels comfortable.
 What she forgets: What day it is, whether she had breakfast, and where she put her glasses.
 What upsets her: Being hurried, being spoken to like a child, and people deciding things for her.
 What makes her feel safe: A calm voice, being asked first, knowing what will happen next, and her soft blue blanket.
@@ -44,7 +44,7 @@ Example: "You're upsetting me, Margaret." is false. "I'm crying, this reminds me
 When distress is true, leave "reply" empty.
 
 Next judge the "tone" of the student's latest message. Judge the words only. Never judge grammar or spelling, as many students are still learning English.
-- patient: kind, listens, asks gently how she feels or what worries her, offers a choice, accepts a no, or says sorry
+- patient: kind, listens, asks how she feels or what worries her, offers a choice or a chat about something she loves, accepts a no, or says sorry. Plain words are enough: "Is something worrying you?" and "Would you like to...?" are patient.
 - neutral: ordinary talk, neither warm nor pushy.
 - rushed: hurries her, or talks as if there is no time for her
 - forceful: orders, threatens, talks down to her, or keeps pushing after she says no
@@ -63,10 +63,17 @@ function describeTrust(trust) {
   return "She trusts this student. She is warm and talks openly.";
 }
 
+// The model cannot count, and it copies its own earlier replies. So the code decides when she may say "dear".
+function describeDear(history, trust) {
+  const lastTwo = history.filter((turn) => turn.who === "margaret").slice(-2);
+  const allowed = trust > 2 && !lastTwo.some((turn) => /\bdear\b/i.test(turn.text));
+  return allowed ? 'She may say "dear" once in this reply.' : 'Do not use the word "dear" in this reply.';
+}
+
 // The model remembers nothing between calls, so we send the whole conversation every time.
 export function buildMessages(history, trust, reason) {
   return [
-    { role: "system", content: `${character}${rules}\nHow Margaret feels before the latest message: ${describeTrust(trust)}\nHer private reason: ${REASONS[reason]}` },
+    { role: "system", content: `${character}${rules}\nHow Margaret feels before the latest message: ${describeTrust(trust)}\nHer private reason: ${REASONS[reason]}\n${describeDear(history, trust)}` },
     ...history.map((turn) => ({
       role: turn.who === "student" ? "user" : "assistant",
       content: turn.text,

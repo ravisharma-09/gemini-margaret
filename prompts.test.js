@@ -49,3 +49,13 @@ test("the feedback prompt holds what both people said", () => {
   const text = buildFeedbackMessages(history, "cold")[1].content;
   assert.match(text, /Student: My name is Priya\nMargaret: Hello dear\nStudent: Do you/);
 });
+
+test("Margaret may say dear only after two replies without it, and never when upset", () => {
+  const talk = (...replies) => [...replies.map((text) => ({ who: "margaret", text })), { who: "student", text: "Hello" }];
+  const allowed = (history, trust) => buildMessages(history, trust, "cold")[0].content.includes('She may say "dear"');
+  assert.equal(allowed(talk(), 5), true);
+  assert.equal(allowed(talk("Hello, Dear."), 5), false);
+  assert.equal(allowed(talk("Hello, dear.", "I am fine."), 5), false);
+  assert.equal(allowed(talk("Hello, dear.", "I am fine.", "I like roses."), 5), true);
+  assert.equal(allowed(talk(), 2), false);
+});
